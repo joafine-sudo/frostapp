@@ -1,52 +1,329 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Redirecting to Frost Client...</title>
-    
-    <!-- ISTO FAZ O REDIRECIONAMENTO AUTOMÁTICO -->
-    <!-- O número "3" significa que espera 3 segundos antes de redirecionar. Podes mudar para 0 se quiseres que seja instantâneo. -->
-    <meta http-equiv="refresh" content="3;url=https://github.com/joafine-sudo/frostapp/releases/tag/minecraft">
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080a10">
+    <title>Frost Client | Download</title>
+
+    <meta http-equiv="refresh" content="4;url=https://github.com/joafine-sudo/frostapp/releases/tag/minecraft">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #0D0D0F;
-            color: #FFFFFF;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: #080a10;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            height: 100vh;
-            margin: 0;
-            text-align: center;
+            overflow: hidden;
         }
-        .loader {
-            border: 4px solid #1A1A1E;
-            border-top: 4px solid #5B9DFF;
+
+        /* Background effects */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: #287cff;
+            filter: blur(180px);
+            opacity: 0.13;
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
+            top: -250px;
+            left: -150px;
+            animation: float 8s ease-in-out infinite alternate;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: #00c8ff;
+            filter: blur(180px);
+            opacity: 0.10;
+            border-radius: 50%;
+            bottom: -250px;
+            right: -100px;
+            animation: float 10s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0); }
+            to { transform: translate(70px, 50px); }
+        }
+
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(2px 2px at 20% 30%, #ffffff55 50%, transparent),
+                radial-gradient(2px 2px at 70% 60%, #ffffff44 50%, transparent),
+                radial-gradient(2px 2px at 40% 80%, #ffffff33 50%, transparent),
+                radial-gradient(2px 2px at 85% 20%, #ffffff44 50%, transparent);
+            background-size: 250px 250px;
+            animation: particles 20s linear infinite;
+        }
+
+        @keyframes particles {
+            from { transform: translateY(0); }
+            to { transform: translateY(-250px); }
+        }
+
+        /* Main card */
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 470px;
+            padding: 48px 35px;
+            text-align: center;
+            background: rgba(15, 19, 30, 0.75);
+            border: 1px solid rgba(100, 160, 255, 0.18);
+            border-radius: 22px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 80px rgba(30, 110, 255, 0.08);
+            animation: appear 0.9s ease forwards;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: 5px;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #fff, #63a9ff, #b4e5ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px #368aff33); }
+            to { filter: drop-shadow(0 0 18px #368aff88); }
+        }
+
+        .subtitle {
+            color: #8290a8;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        /* Loader */
+        .loader-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .loader {
+            width: 55px;
+            height: 55px;
+            border: 3px solid #202b40;
+            border-top: 3px solid #55a2ff;
+            border-right: 3px solid #55a2ff;
+            border-radius: 50%;
             animation: spin 1s linear infinite;
-            margin-bottom: 20px;
+            box-shadow: 0 0 20px #368aff33;
         }
+
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            to { transform: rotate(360deg); }
         }
-        a {
-            color: #5B9DFF;
+
+        h2 {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            font-size: 13px;
+            color: #8995aa;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            width: 100%;
+            height: 5px;
+            background: #20283a;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #398aff, #70d4ff);
+            border-radius: 20px;
+            box-shadow: 0 0 15px #398aff;
+            animation: loading 4s linear forwards;
+        }
+
+        @keyframes loading {
+            to { width: 100%; }
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #68758d;
+            margin-bottom: 30px;
+        }
+
+        /* GitHub notice */
+        .github-notice {
+            padding: 13px;
+            background: rgba(65, 130, 255, 0.07);
+            border: 1px solid rgba(80, 150, 255, 0.15);
+            border-radius: 10px;
+            font-size: 11px;
+            color: #9cacc5;
+            margin-bottom: 25px;
+        }
+
+        .github-notice strong {
+            color: #72b5ff;
+        }
+
+        .github-notice a {
+            color: #72b5ff;
             text-decoration: none;
-            font-weight: bold;
         }
-        a:hover {
+
+        .github-notice a:hover {
             text-decoration: underline;
+        }
+
+        /* Manual redirect */
+        .manual-link {
+            color: #69aaff;
+            font-size: 12px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .manual-link:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #368aff;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #46536b;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 23px;
+            }
+
+            .logo {
+                font-size: 32px;
+            }
         }
     </style>
 </head>
+
 <body>
-    <div class="loader"></div>
-    <h2>Redirecting to your download...</h2>
-    <p>You are being redirected to MediaFire. If nothing happens, <a href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft">click here</a>.</p>
+
+    <div class="particles"></div>
+
+    <main class="container">
+
+        <div class="logo">FROST</div>
+        <div class="subtitle">Client Download Portal</div>
+
+        <div class="loader-wrapper">
+            <div class="loader"></div>
+        </div>
+
+        <h2>Preparing Your Download</h2>
+
+        <p class="description">
+            You are being redirected to the official Frost Client release page.
+            Please wait a moment.
+        </p>
+
+        <div class="progress-container">
+            <div class="progress"></div>
+        </div>
+
+        <div class="progress-text">
+            <span>Redirecting...</span>
+            <span id="percentage">0%</span>
+        </div>
+
+        <div class="github-notice">
+            <strong>GitHub Hosting</strong><br><br>
+            All files are hosted on GitHub to ensure reliable
+            downloads and transparent file access.
+        </div>
+
+        <a class="manual-link"
+           href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft">
+            Didn't redirect? Click here →
+        </a>
+
+        <div class="footer">
+            FROST CLIENT &bull; OFFICIAL DOWNLOAD PAGE
+        </div>
+
+    </main>
+
+    <script>
+        const duration = 4000;
+        const start = Date.now();
+        const percentage = document.getElementById("percentage");
+
+        const interval = setInterval(() => {
+            const elapsed = Date.now() - start;
+            const progress = Math.min(
+                Math.floor((elapsed / duration) * 100),
+                100
+            );
+
+            percentage.textContent = progress + "%";
+
+            if (progress >= 100) {
+                clearInterval(interval);
+                window.location.href =
+                    "https://github.com/joafine-sudo/frostapp/releases/tag/minecraft";
+            }
+        }, 40);
+    </script>
+
 </body>
 </html>
